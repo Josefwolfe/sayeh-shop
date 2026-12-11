@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background-color: #ECEEED;
+    color: #1E1E1E;
+  }
+}
+
+.font-latin {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Soft edge blend so studio models dissolve seamlessly into #ECEEED with zero visible box */
+.studio-blend-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 90% at 50% 50%, #000 58%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 90% at 50% 50%, #000 58%, transparent 94%);
+}
+
+.hero-model-seamless {
+  -webkit-mask-image: radial-gradient(ellipse 56% 90% at 50% 51%, #000 56%, transparent 90%);
+  mask-image: radial-gradient(ellipse 56% 90% at 50% 51%, #000 56%, transparent 90%);
+}

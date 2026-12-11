@@ -1,0 +1,6 @@
+{
+  "name": "طرح گرافیکی فروشگاه پوشاک",
+  "description": "پیش‌نمایش و دانلود تصویر طرح گرافیکی صفحه اصلی فروشگاه اینترنتی پوشاک.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

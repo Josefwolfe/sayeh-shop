@@ -31,6 +31,24 @@
   animation-play-state: paused;
 }
 
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float-gentle 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 93, 74, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(232, 93, 74, 0); }
+}
+
+.glow-pulse {
+  animation: pulse-glow 2.5s infinite;
+}
+
 /* Soft edge blend so studio models dissolve seamlessly into #ECEEED with zero visible box */
 .studio-blend-mask {
   -webkit-mask-image: radial-gradient(ellipse 68% 90% at 50% 50%, #000 58%, transparent 94%);

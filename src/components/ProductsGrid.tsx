@@ -1,10 +1,11 @@
 import { useMemo } from 'react';
 import { motion } from 'motion/react';
 import { ArrowLeft, Plus } from 'lucide-react';
-import { PRODUCTS, ProductFilter, ProductItem } from '../data/products';
+import { ProductFilter, ProductItem } from '../data/products';
 import { formatToman } from '../data/outfits';
 
 interface ProductsGridProps {
+  productsList: ProductItem[];
   activeFilter: ProductFilter;
   onChangeFilter: (filter: ProductFilter) => void;
   onOpenProduct: (product: ProductItem) => void;
@@ -19,19 +20,21 @@ const FILTER_TABS: Array<{ id: ProductFilter; label: string }> = [
   { id: 'cheapest', label: 'ارزان‌ترین‌ها' },
   { id: 'boys', label: 'پسرانه' },
   { id: 'girls', label: 'دخترانه' },
+  { id: 'accessories', label: 'اکسسوری و کلاه' },
   { id: 'party', label: 'مهمانی' },
   { id: 'autumn', label: 'پاییزه' },
   { id: 'street', label: 'خیابانی' },
 ];
 
 export function ProductsGrid({
+  productsList,
   activeFilter,
   onChangeFilter,
   onOpenProduct,
   onQuickAdd,
 }: ProductsGridProps) {
   const filteredProducts = useMemo(() => {
-    const list = [...PRODUCTS];
+    const list = [...productsList];
     switch (activeFilter) {
       case 'featured':
         return list.filter((p) => p.isFeatured);
@@ -45,6 +48,15 @@ export function ProductsGrid({
         return list.filter((p) => p.gender === 'boys' || p.gender === 'unisex');
       case 'girls':
         return list.filter((p) => p.gender === 'girls' || p.gender === 'unisex');
+      case 'accessories':
+        return list.filter(
+          (p) =>
+            p.genderLabel === 'اکسسوری و کلاه' ||
+            p.id.includes('beanie') ||
+            p.id.includes('bucket') ||
+            p.name.includes('کلاه') ||
+            p.name.includes('شال')
+        );
       case 'party':
         return list.filter((p) => p.occasions.includes('party'));
       case 'autumn':
@@ -55,7 +67,7 @@ export function ProductsGrid({
       default:
         return list;
     }
-  }, [activeFilter]);
+  }, [productsList, activeFilter]);
 
   return (
     <section id="products" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">

@@ -1,12 +1,13 @@
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, Search, User, Check } from 'lucide-react';
-import { PRODUCTS, ProductItem } from '../data/products';
+import { ProductItem } from '../data/products';
 import { formatToman } from '../data/outfits';
 
 interface SearchModalProps {
   open: boolean;
   onClose: () => void;
+  productsList: ProductItem[];
   onSelectProduct: (product: ProductItem) => void;
 }
 
@@ -17,12 +18,17 @@ const OCCASION_PERSIAN: Record<string, string> = {
   play: 'بازی پارک',
 };
 
-export function SearchModal({ open, onClose, onSelectProduct }: SearchModalProps) {
+export function SearchModal({
+  open,
+  onClose,
+  productsList,
+  onSelectProduct,
+}: SearchModalProps) {
   const [query, setQuery] = useState('');
 
   const trimmed = query.trim().toLowerCase();
   const results = trimmed
-    ? PRODUCTS.filter((p) => {
+    ? productsList.filter((p) => {
         const occasionText = p.occasions
           .map((o) => OCCASION_PERSIAN[o] ?? o)
           .join(' ');
@@ -30,7 +36,7 @@ export function SearchModal({ open, onClose, onSelectProduct }: SearchModalProps
           `${p.name} ${p.code} ${p.genderLabel} ${p.colorName} ${occasionText}`.toLowerCase();
         return haystack.includes(trimmed);
       })
-    : PRODUCTS.slice(0, 6);
+    : productsList.slice(0, 6);
 
   return (
     <AnimatePresence>

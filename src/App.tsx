@@ -6,14 +6,18 @@ import { GenderSection } from './components/GenderSection';
 import { OccasionsBento } from './components/OccasionsBento';
 import { CommunitySection } from './components/CommunitySection';
 import { ProductsGrid } from './components/ProductsGrid';
+import { BlogSection } from './components/BlogSection';
 import { EditorialStoryBanner } from './components/EditorialStoryBanner';
 import { Footer } from './components/Footer';
 import { QuickViewModal, type QuickViewProduct } from './components/QuickViewModal';
 import { CartDrawer, type CartItem } from './components/CartDrawer';
 import { SearchModal, AccountModal } from './components/UtilityModals';
 import { Toast, type ToastMessage } from './components/Toast';
+import { AdminPanel, type OrderItem } from './components/AdminPanel';
+import { Watermark } from './components/Watermark';
 import type { OutfitItem } from './data/outfits';
-import type { ProductFilter, ProductItem } from './data/products';
+import { PRODUCTS as INITIAL_PRODUCTS, type ProductFilter, type ProductItem } from './data/products';
+import { resolveImageSrc } from './data/images';
 
 function outfitToQuickView(outfit: OutfitItem): QuickViewProduct {
   return {
@@ -45,6 +49,27 @@ function productToQuickView(product: ProductItem): QuickViewProduct {
   };
 }
 
+const INITIAL_ORDERS: OrderItem[] = [
+  {
+    id: 'ord-1',
+    trackingCode: 'KD-2048',
+    customerPhone: '09123456789',
+    itemsSummary: 'پیراهن چهارخونه قرمز (۱ عدد)',
+    totalPrice: 1280000,
+    status: 'delivered',
+    date: '۱۴۰۵/۰۹/۲۰',
+  },
+  {
+    id: 'ord-2',
+    trackingCode: 'KD-2049',
+    customerPhone: '09198765432',
+    itemsSummary: 'هودی کرم مینیمال (۲ عدد)',
+    totalPrice: 2900000,
+    status: 'processing',
+    date: '۱۴۰۵/۰۹/۲۲',
+  },
+];
+
 export default function App() {
   const [activeNav, setActiveNav] = useState<string>('home');
   const [activeFilter, setActiveFilter] = useState<ProductFilter>('all');
@@ -54,10 +79,50 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
+
+  const [products, setProducts] = useState<ProductItem[]>(() => {
+    const saved = localStorage.getItem('kids_store_products');
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          return parsed.map((p: ProductItem) => ({
+            ...p,
+            image: resolveImageSrc(p.image),
+          }));
+        }
+      } catch {
+        // ignore
+      }
+    }
+    return INITIAL_PRODUCTS;
+  });
+
+  const [orders, setOrders] = useState<OrderItem[]>(() => {
+    const saved = localStorage.getItem('kids_store_orders');
+    if (saved) {
+      try {
+        return JSON.parse(saved);
+      } catch {
+        // ignore
+      }
+    }
+    return INITIAL_ORDERS;
+  });
+
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [toast, setToast] = useState<ToastMessage | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem('kids_store_products', JSON.stringify(products));
+  }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem('kids_store_orders', JSON.stringify(orders));
+  }, [orders]);
 
   const showToast = useCallback((title: string, subtitle?: string) => {
     if (toastTimerRef.current) {
@@ -161,6 +226,20 @@ export default function App() {
   };
 
   const handleClearCart = () => {
+    if (cartItems.length > 0) {
+      const subtotal = cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
+      const summary = cartItems.map((i) => `${i.name} (${i.quantity} عدد)`).join('، ');
+      const newOrder: OrderItem = {
+        id: `ord-${Date.now()}`,
+        trackingCode: `KD-${Math.floor(1000 + Math.random() * 9000)}`,
+        customerPhone: '0912 ۰۰۰ ۰۰۰۰',
+        itemsSummary: summary,
+        totalPrice: subtotal,
+        status: 'pending',
+        date: new Date().toLocaleDateString('fa-IR'),
+      };
+      setOrders([newOrder, ...orders]);
+    }
     setCartItems([]);
   };
 
@@ -197,6 +276,7 @@ export default function App() {
 
         {/* 7. Minimal 4-Column Product Showcase */}
         <ProductsGrid
+          productsList={products}
           activeFilter={activeFilter}
           onChangeFilter={setActiveFilter}
           onOpenProduct={(product) =>
@@ -205,17 +285,21 @@ export default function App() {
           onQuickAdd={handleQuickAddFromGrid}
         />
 
-        {/* 8. Brand Story Banner + Short Closing CTA */}
+        {/* 8. Blog & SEO Journal Section */}
+        <BlogSection />
+
+        {/* 9. Brand Story Banner + Short Closing CTA */}
         <EditorialStoryBanner
           onExploreClick={() => handleSelectFilterAndScroll('featured')}
         />
       </main>
 
-      {/* 9. Deep Forest Green Editorial Footer */}
+      {/* 10. Deep Forest Green Editorial Footer */}
       <Footer
         onSelectFilter={handleSelectFilterAndScroll}
         onOpenCart={() => setCartOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenAdmin={() => setAdminOpen(true)}
       />
 
       {/* Interactive Modals, Cart Drawer & Toast */}
@@ -237,6 +321,7 @@ export default function App() {
       <SearchModal
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
+        productsList={products}
         onSelectProduct={(product) =>
           setQuickViewProduct(productToQuickView(product))
         }
@@ -244,11 +329,22 @@ export default function App() {
 
       <AccountModal open={accountOpen} onClose={() => setAccountOpen(false)} />
 
+      <AdminPanel
+        open={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        products={products}
+        onUpdateProducts={setProducts}
+        orders={orders}
+        onUpdateOrders={setOrders}
+      />
+
       <Toast
         toast={toast}
         onDismiss={() => setToast(null)}
         onOpenCart={() => setCartOpen(true)}
       />
+
+      <Watermark />
     </div>
   );
 }

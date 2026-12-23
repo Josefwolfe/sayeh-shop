@@ -1,3 +1,5 @@
+import { IMAGES } from './images';
+
 export type ProductFilter =
   | 'all'
   | 'featured'
@@ -6,6 +8,7 @@ export type ProductFilter =
   | 'cheapest'
   | 'boys'
   | 'girls'
+  | 'accessories'
   | 'party'
   | 'autumn'
   | 'street';
@@ -40,11 +43,11 @@ export interface InstagramPost {
 }
 
 export const GENDER_MEDIA = {
-  boy: '/src/assets/images/kid_boy_casual_1796978799372.jpg',
-  girl: '/src/assets/images/kid_girl_casual_1796978803422.jpg',
-  editorialYellow: '/src/assets/images/kid_yellow_editorial_1796978800934.jpg',
-  autumnBoy: '/src/assets/images/kid_autumn_knit_boy_1796982125483.jpg',
-  partyGirl: '/src/assets/images/kid_party_girl_editorial_1796982145051.jpg',
+  boy: IMAGES.boyCasual,
+  girl: IMAGES.girlCasual,
+  editorialYellow: IMAGES.yellowEditorial,
+  autumnBoy: IMAGES.autumnKnitBoy,
+  partyGirl: IMAGES.partyGirlEditorial,
 };
 
 /**
@@ -52,6 +55,43 @@ export const GENDER_MEDIA = {
  * هر زمان تصاویر واقعی فروشگاهتان آماده شد، کافی است آدرس فیلد image را تغییر دهید.
  */
 export const PRODUCTS: ProductItem[] = [
+  {
+    id: 'kd-beanie-wool-hat',
+    code: 'KD-301',
+    name: 'کلاه بافتنی پوم‌پوم رنگی و شال‌گردن ست',
+    gender: 'unisex',
+    genderLabel: 'اکسسوری و کلاه',
+    occasions: ['autumn', 'play'],
+    price: 680000,
+    oldPrice: 850000,
+    image: IMAGES.autumnKnitBoy,
+    colorName: 'خردلی و کرم',
+    colorHex: '#F4C430',
+    extraColorsCount: 3,
+    fabric: 'پشم نرم ضدحساسیت با آستر لطیف نخی',
+    description: 'کلاه گرم و شیک پوم‌پوم‌دار به همراه شال‌گردن ست برای محافظت کامل در روزهای سرد پاییزه و زمستانه.',
+    sizes: ['سایز ۱ (۱–۳ سال)', 'سایز ۲ (۴–۷ سال)', 'سایز ۳ (۸–۱۲ سال)'],
+    isFeatured: true,
+    isNew: true,
+    isOnSale: true,
+  },
+  {
+    id: 'kd-sun-bucket-hat',
+    code: 'KD-302',
+    name: 'کلاه باکت کتان دوطرفه طرح فانتزی',
+    gender: 'unisex',
+    genderLabel: 'اکسسوری و کلاه',
+    occasions: ['street', 'play'],
+    price: 540000,
+    image: IMAGES.modelBlackTee,
+    colorName: 'کرم و سبز زیتونی',
+    colorHex: '#A3B18B',
+    extraColorsCount: 2,
+    fabric: '۱۰۰٪ کتان ارگانیک تنفس‌پذیر',
+    description: 'کلاه آفتابگیر دوطرفه مناسب بازی در فضای باز، پارک و مسافرت‌های تابستانی و بهاره.',
+    sizes: ['سایز نوپا (۱–۳ سال)', 'سایز کودک (۴–۸ سال)'],
+    isNew: true,
+  },
   {
     id: 'kd-party-cardigan-set',
     code: 'KD-201',
@@ -61,7 +101,7 @@ export const PRODUCTS: ProductItem[] = [
     occasions: ['party', 'autumn'],
     price: 1780000,
     oldPrice: 2050000,
-    image: '/src/assets/images/kid_party_girl_editorial_1796982145051.jpg',
+    image: IMAGES.partyGirlEditorial,
     colorName: 'صورتی چرک و کرم',
     colorHex: '#C79299',
     extraColorsCount: 2,
@@ -81,7 +121,7 @@ export const PRODUCTS: ProductItem[] = [
     genderLabel: 'پسرانه',
     occasions: ['autumn', 'play'],
     price: 1620000,
-    image: '/src/assets/images/kid_autumn_knit_boy_1796982125483.jpg',
+    image: IMAGES.autumnKnitBoy,
     colorName: 'آجری و سرمه‌ای',
     colorHex: '#C86D48',
     extraColorsCount: 3,
@@ -101,7 +141,7 @@ export const PRODUCTS: ProductItem[] = [
     occasions: ['play', 'street'],
     price: 1490000,
     oldPrice: 1720000,
-    image: '/src/assets/images/kid_girl_casual_1796978803422.jpg',
+    image: IMAGES.girlCasual,
     colorName: 'آبی آسمانی و مرجانی',
     colorHex: '#E85D4A',
     extraColorsCount: 2,
@@ -121,7 +161,7 @@ export const PRODUCTS: ProductItem[] = [
     occasions: ['autumn', 'street'],
     price: 1280000,
     oldPrice: 1490000,
-    image: '/src/assets/images/kid_model_red_plaid_1796978799132.jpg',
+    image: IMAGES.modelRedPlaid,
     colorName: 'قرمز و مشکی',
     colorHex: '#C92A2A',
     extraColorsCount: 2,
@@ -140,7 +180,7 @@ export const PRODUCTS: ProductItem[] = [
     genderLabel: 'پسرانه',
     occasions: ['play', 'autumn'],
     price: 1580000,
-    image: '/src/assets/images/kid_boy_casual_1796978799372.jpg',
+    image: IMAGES.boyCasual,
     colorName: 'طوسی و خاکی',
     colorHex: '#9BA0A6',
     extraColorsCount: 1,
@@ -158,7 +198,7 @@ export const PRODUCTS: ProductItem[] = [
     genderLabel: 'یونیسکس',
     occasions: ['street', 'play'],
     price: 890000,
-    image: '/src/assets/images/kid_model_black_tee_1796978799404.jpg',
+    image: IMAGES.modelBlackTee,
     colorName: 'ذغالی گرافیکی',
     colorHex: '#252627',
     extraColorsCount: 3,
@@ -176,7 +216,7 @@ export const PRODUCTS: ProductItem[] = [
     genderLabel: 'یونیسکس',
     occasions: ['party', 'autumn', 'street'],
     price: 1450000,
-    image: '/src/assets/images/kid_model_cream_hoodie_1796978796826.jpg',
+    image: IMAGES.modelCreamHoodie,
     colorName: 'کرم وانیلی',
     colorHex: '#E3D5C1',
     extraColorsCount: 2,
@@ -195,7 +235,7 @@ export const PRODUCTS: ProductItem[] = [
     occasions: ['party', 'autumn'],
     price: 1390000,
     oldPrice: 1650000,
-    image: '/src/assets/images/kid_yellow_editorial_1796978800934.jpg',
+    image: IMAGES.yellowEditorial,
     colorName: 'شیری بافت',
     colorHex: '#EDE5D8',
     extraColorsCount: 1,
@@ -210,28 +250,28 @@ export const PRODUCTS: ProductItem[] = [
 export const INSTAGRAM_POSTS: InstagramPost[] = [
   {
     id: 'ig-1',
-    image: '/src/assets/images/kid_yellow_editorial_1796978800934.jpg',
+    image: IMAGES.yellowEditorial,
     caption: 'خنده‌های بی‌بهانه در استودیو زرد کودکانه',
     handle: '@kids.studio',
     likes: '۱,۲۴۰',
   },
   {
     id: 'ig-2',
-    image: '/src/assets/images/kid_party_girl_editorial_1796982145051.jpg',
+    image: IMAGES.partyGirlEditorial,
     caption: 'ست مهمانی صورتی چرک و لینن کرم برای روزهای خاص',
     handle: '@kids.studio',
     likes: '۹۸۵',
   },
   {
     id: 'ig-3',
-    image: '/src/assets/images/kid_autumn_knit_boy_1796982125483.jpg',
+    image: IMAGES.autumnKnitBoy,
     caption: 'رنگ‌های گرم پاییز با بافت آجری و کبریتی نرم',
     handle: '@kids.studio',
     likes: '۱,۱۱۰',
   },
   {
     id: 'ig-4',
-    image: '/src/assets/images/kid_girl_casual_1796978803422.jpg',
+    image: IMAGES.girlCasual,
     caption: 'دوز روزانه رنگ و انرژی برای پارک و بازی',
     handle: '@kids.studio',
     likes: '۸۷۶',

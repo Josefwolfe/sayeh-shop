@@ -1,3 +1,5 @@
+import { IMAGES } from './images';
+
 export interface OutfitItem {
   id: string;
   code: string;
@@ -36,8 +38,8 @@ export const OUTFITS: OutfitItem[] = [
     sizes: ['۲–۳ سال', '۳–۴ سال', '۵–۶ سال', '۷–۸ سال', '۹–۱۰ سال'],
     colorName: 'قرمز و مشکی',
     colorHex: '#C92A2A',
-    modelImage: '/src/assets/images/kid_model_red_plaid_1796978799132.jpg',
-    garmentThumb: '/src/assets/images/kid_model_red_plaid_1796978799132.jpg',
+    modelImage: IMAGES.modelRedPlaid,
+    garmentThumb: IMAGES.modelRedPlaid,
     thumbObjectPosition: '50% 34%',
   },
   {
@@ -52,8 +54,8 @@ export const OUTFITS: OutfitItem[] = [
     sizes: ['۳–۴ سال', '۵–۶ سال', '۷–۸ سال', '۹–۱۰ سال'],
     colorName: 'ذغالی گرافیکی',
     colorHex: '#252627',
-    modelImage: '/src/assets/images/kid_model_black_tee_1796978799404.jpg',
-    garmentThumb: '/src/assets/images/kid_model_black_tee_1796978799404.jpg',
+    modelImage: IMAGES.modelBlackTee,
+    garmentThumb: IMAGES.modelBlackTee,
     thumbObjectPosition: '50% 36%',
   },
   {
@@ -68,8 +70,8 @@ export const OUTFITS: OutfitItem[] = [
     sizes: ['۳–۴ سال', '۵–۶ سال', '۷–۸ سال', '۹–۱۰ سال'],
     colorName: 'کرم وانیلی',
     colorHex: '#E3D5C1',
-    modelImage: '/src/assets/images/kid_model_cream_hoodie_1796978796826.jpg',
-    garmentThumb: '/src/assets/images/kid_model_cream_hoodie_1796978796826.jpg',
+    modelImage: IMAGES.modelCreamHoodie,
+    garmentThumb: IMAGES.modelCreamHoodie,
     thumbObjectPosition: '50% 35%',
   },
 ];
@@ -82,6 +84,9 @@ export const MARQUEE_ITEMS = [
   'Little people, big personalities',
 ];
 
-export function formatToman(price: number): string {
-  return `${price.toLocaleString('fa-IR')} تومان`;
+export function formatToman(price?: number | null): string {
+  if (price === null || price === undefined || Number.isNaN(Number(price))) {
+    return '';
+  }
+  return `${Number(price).toLocaleString('fa-IR')} تومان`;
 }

@@ -1,17 +1,19 @@
 import { useState, FormEvent } from 'react';
-import { ArrowUp, ShieldCheck, Truck, RotateCcw, Check, Sparkles } from 'lucide-react';
+import { ArrowUp, ShieldCheck, Truck, RotateCcw, Check, Sparkles, Settings } from 'lucide-react';
 import { ProductFilter } from '../data/products';
 
 interface FooterProps {
   onSelectFilter: (filter: ProductFilter) => void;
   onOpenCart: () => void;
   onOpenSearch: () => void;
+  onOpenAdmin: () => void;
 }
 
 export function Footer({
   onSelectFilter,
   onOpenCart,
   onOpenSearch,
+  onOpenAdmin,
 }: FooterProps) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
@@ -176,6 +178,16 @@ export function Footer({
                   پیشنهادهای اقتصادی
                 </button>
               </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={onOpenAdmin}
+                  className="text-[#F4C430] hover:underline font-bold inline-flex items-center gap-1.5 pt-1 cursor-pointer"
+                >
+                  <Settings className="w-3.5 h-3.5" />
+                  <span>ورود به پنل مدیریت سایت</span>
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -262,14 +274,25 @@ export function Footer({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={scrollToTop}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#E85D4A] text-white text-xs font-bold transition-colors cursor-pointer self-end lg:self-auto"
-          >
-            <span>بازگشت به بالا</span>
-            <ArrowUp className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-3 self-end lg:self-auto">
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#F4C430] text-[#163024] text-xs font-bold hover:bg-white transition-colors cursor-pointer shadow-xs"
+            >
+              <Settings className="w-3.5 h-3.5" />
+              <span>پنل مدیریت</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={scrollToTop}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#E85D4A] text-white text-xs font-bold transition-colors cursor-pointer"
+            >
+              <span>بازگشت به بالا</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
 
         {/* Brand Signature & Copyright */}
@@ -277,7 +300,7 @@ export function Footer({
           <span className="font-latin text-[11px] tracking-widest uppercase">
             KIDSWEAR STUDIO · 2026
           </span>
-          <p>© ۱۴۰۵ فروشگاه اینترنتی لباس کودک — ساخته شده با عشق برای کوچولوها</p>
+          <p>© ۱۴۰۵ فروشگاه اینترنتی لباس کودک — طراح: علی گیم</p>
         </div>
       </div>
     </footer>
